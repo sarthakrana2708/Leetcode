@@ -1,0 +1,18 @@
+name: Sync LeetCode Submissions
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *' # daily sync at midnight
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: LeetCode Sync
+        uses: joshcai/leetcode-sync@v2.2.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          leetcode-csrf-token: ${{ secrets.LEETCODE_CSRF_TOKEN }}
+          leetcode-session: ${{ secrets.LEETCODE_SESSION }}
